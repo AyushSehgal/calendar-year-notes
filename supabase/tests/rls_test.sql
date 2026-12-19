@@ -91,3 +91,13 @@ delete from public.page_members where user_id = '00000000-0000-0000-0000-0000000
 set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
 select pg_temp.check((select count(*) from public.pages) = 0, 'removed member loses access');
 reset role;
+
+-- Service role (scripts only): reads everything and can import a page for someone
+set role service_role;
+select pg_temp.check((select count(*) from public.pages) = 2, 'service role sees all pages');
+insert into public.pages (id, name, year, owner_id) values
+  ('33333333-3333-3333-3333-333333333333', 'Imported', 2027, '00000000-0000-0000-0000-00000000000a');
+insert into public.items (page_id, month, text, created_by) values
+  ('33333333-3333-3333-3333-333333333333', 0, 'imported line', '00000000-0000-0000-0000-00000000000a');
+reset role;
+select pg_temp.check((select role from public.page_members where page_id = '33333333-3333-3333-3333-333333333333') = 'owner', 'imported page gets its owner as member');
