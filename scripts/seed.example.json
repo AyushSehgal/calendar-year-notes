@@ -1,0 +1,14 @@
+{
+  "pages": [
+    {
+      "name": "Example",
+      "year": 2027,
+      "items": [
+        { "month": 0, "day": 15, "end_day": null, "text": "Trip to Lisbon", "value": null, "score": null, "color": "blue" },
+        { "month": 2, "day": 22, "end_day": 25, "text": "Conference", "value": null, "score": null, "color": "blue" },
+        { "month": 4, "day": null, "end_day": null, "text": "Project Alpha", "value": "10M", "score": 8, "color": "red" },
+        { "month": 4, "day": null, "end_day": null, "text": "Renew passport", "value": null, "score": null, "color": "blue" }
+      ]
+    }
+  ]
+}
