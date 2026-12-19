@@ -1,0 +1,10 @@
+{
+  "name": "Year pages",
+  "short_name": "Year pages",
+  "description": "A whole year on one screen: a notepad for every month.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2347b8",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
