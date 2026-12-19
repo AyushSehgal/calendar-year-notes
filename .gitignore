@@ -8,3 +8,6 @@ dist
 
 # Personal data (seed files for import-seed). Never commit.
 private/
+.vercel
+.env*
+!.env.example
