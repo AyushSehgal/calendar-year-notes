@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>Privacy · Year pages</title>
+    <style>
+      body { font: 16px/1.6 system-ui, -apple-system, sans-serif; max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+      h2 { font-size: 1.15rem; margin-top: 2rem; }
+      a { color: light-dark(#2347b8, #9fb1ff); }
+      .muted { opacity: 0.7; }
+    </style>
+  </head>
+  <body>
+    <p><a href="/">← Year pages</a></p>
+    <h1>Privacy</h1>
+    <p class="muted">Last updated 20 December 2026</p>
+
+    <p>Year pages is a small, personal planner: twelve month notepads per page, shared only with the people a page's owner invites. This page explains what it stores and why.</p>
+
+    <h2>What is stored</h2>
+    <ul>
+      <li><b>Your account:</b> your email address, and your name and profile picture if you sign in with Google. These come from Google (or from the email you type for a sign-in link) and are used to sign you in and to show who is on a shared page.</li>
+      <li><b>What you write:</b> your pages and their entries (text, dates, times, values, confidence and colour), who added each entry, and who a page is shared with.</li>
+      <li><b>Invites:</b> the email address of anyone a page is shared with before they have an account, so access can be given when they first sign in.</li>
+    </ul>
+    <p>Sign-in with Google only asks for your basic profile (name, email and picture). Year pages does not read your Google Calendar, contacts, files or anything else in your Google account.</p>
+
+    <h2>Who can see it</h2>
+    <p>A page is visible only to its owner and the people they share it with. This is enforced by the database itself, not just the app. Your name, email and picture are visible only to people you share a page with. Nothing is sold, used for advertising or shared with anyone else.</p>
+
+    <h2>Where it is kept</h2>
+    <p>Data is stored with <a href="https://supabase.com/privacy">Supabase</a> (database and sign-in), and the site is served by <a href="https://vercel.com/legal/privacy-policy">Vercel</a>. Fonts are loaded from Google Fonts, which sees your IP address when the page loads. There are no analytics or tracking scripts.</p>
+
+    <h2>Google Calendar links</h2>
+    <p>The <i>Add to Google Calendar</i> button opens Google Calendar with the entry filled in. Nothing is added unless you save it there, and Year pages never receives anything back from your calendar.</p>
+
+    <h2>Removing your data</h2>
+    <p>You can delete entries and pages you own at any time, and leave pages others shared with you. To have your account and everything you own deleted, open an issue on the <a href="https://github.com/AyushSehgal/calendar-year-notes/issues">project's GitHub page</a> asking for deletion (no personal details needed in the issue) and you will be contacted to confirm.</p>
+  </body>
+</html>
