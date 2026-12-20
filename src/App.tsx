@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Board } from './components/Board'
+import { DayDialog } from './components/DayDialog'
 import { ItemDialog } from './components/ItemDialog'
 import { Modal } from './components/Modal'
+import { MonthView } from './components/MonthView'
+import { PrintDialog, PrintSheets, type PrintJob } from './components/Print'
 import { PageDialog } from './components/PageDialog'
 import { ShareDialog } from './components/ShareDialog'
 import { SignIn } from './components/SignIn'
@@ -25,6 +28,9 @@ const PEOPLE = (
 
 type ItemEdit = { item: Item | null; initial: ItemDraft } | null
 type PageEdit = { page: Page | null } | null
+type View = 'year' | 'month'
+
+const savedView = (): View => (localStorage.getItem('yp:view') === 'month' ? 'month' : 'year')
 
 const blankDraft = (month: number): ItemDraft => ({ month, text: '', day: null, end_day: null, time: null, color: 'blue' })
 
@@ -46,6 +52,29 @@ function Planner({ userId, email }: { userId: string; email: string }) {
   const [pageEdit, setPageEdit] = useState<PageEdit>(null)
   const [sharing, setSharing] = useState(false)
   const [addedBy, setAddedBy] = useState<string | null>(null)
+  const [view, setView] = useState<View>(savedView)
+  const [month, setMonth] = useState(() => new Date().getMonth())
+  const [dayOpen, setDayOpen] = useState<number | null>(null)
+  const [printOpen, setPrintOpen] = useState(false)
+  const [printJob, setPrintJob] = useState<PrintJob | null>(null)
+
+  useEffect(() => localStorage.setItem('yp:view', view), [view])
+  // a page for another year opens on January; this year's pages open on this month
+  useEffect(() => {
+    if (current) setMonth(current.year === new Date().getFullYear() ? new Date().getMonth() : 0)
+  }, [current?.id, current?.year]) // eslint-disable-line react-hooks/exhaustive-deps
+  // render the sheets, wait for fonts, print, then take them away again
+  useEffect(() => {
+    if (!printJob) return
+    let live = true
+    const done = () => setPrintJob(null)
+    addEventListener('afterprint', done)
+    void document.fonts.ready.then(() => requestAnimationFrame(() => live && print()))
+    return () => {
+      live = false
+      removeEventListener('afterprint', done)
+    }
+  }, [printJob])
 
   useEffect(() => {
     const on = () => setHash(location.hash.slice(1))
@@ -90,7 +119,13 @@ function Planner({ userId, email }: { userId: string; email: string }) {
     setAddedBy(null)
     setItemEdit({ item: null, initial: text ? { ...blankDraft(month), ...quickParse(text) } : blankDraft(month) })
   }
+  function openDayEntry(day: number, text = '') {
+    setDayOpen(null)
+    setAddedBy(null)
+    setItemEdit({ item: null, initial: { ...blankDraft(month), text, day } })
+  }
   function openItem(item: Item) {
+    setDayOpen(null)
     setAddedBy(null)
     setItemEdit({ item, initial: item })
     if (item.created_by && !isPrivate)
@@ -130,6 +165,11 @@ function Planner({ userId, email }: { userId: string; email: string }) {
           {current && (
             <button className="ghost" onClick={() => setSharing(true)}>
               {isOwner ? 'Share' : 'People'}
+            </button>
+          )}
+          {current && (
+            <button className="ghost" onClick={() => setPrintOpen(true)}>
+              Print
             </button>
           )}
           {current && canEdit && (
@@ -182,11 +222,21 @@ function Planner({ userId, email }: { userId: string; email: string }) {
 
       {current && (
         <main className="wrap">
-          <Board items={items} year={current.year} loading={loading} canEdit={canEdit} onQuickAdd={quickAdd} onOpen={openItem} onMore={openMore} />
-          {canEdit && (
-            <p className="hint">
-              Quick add reads shorthand: <b>15th: Dentist</b> sets the day, <b>22-25: Conference</b> a range. Tap a line to edit it, add a time or send it to Google Calendar.
-            </p>
+          <div className="seg" role="group" aria-label="View">
+            <button aria-pressed={view === 'year'} onClick={() => setView('year')}>Year</button>
+            <button aria-pressed={view === 'month'} onClick={() => setView('month')}>Month</button>
+          </div>
+          {view === 'year' ? (
+            <>
+              <Board items={items} year={current.year} loading={loading} canEdit={canEdit} onQuickAdd={quickAdd} onOpen={openItem} onMore={openMore} />
+              {canEdit && (
+                <p className="hint">
+                  Quick add reads shorthand: <b>15th: Dentist</b> sets the day, <b>22-25: Conference</b> a range. Tap a line to edit it, add a time or send it to Google Calendar.
+                </p>
+              )}
+            </>
+          ) : (
+            <MonthView items={items} year={current.year} month={month} loading={loading} onMonth={setMonth} onOpen={openItem} onDay={setDayOpen} />
           )}
         </main>
       )}
@@ -219,6 +269,39 @@ function Planner({ userId, email }: { userId: string; email: string }) {
       <Modal open={!!pageEdit} onClose={() => setPageEdit(null)} label="Page">
         {pageEdit && <PageDialog page={pageEdit.page} isOwner={!pageEdit.page || pageEdit.page.owner_id === userId} onSave={savePage} onDelete={deletePage} onClose={() => setPageEdit(null)} />}
       </Modal>
+
+      <Modal open={dayOpen != null} onClose={() => setDayOpen(null)} label="Day">
+        {dayOpen != null && current && (
+          <DayDialog
+            key={dayOpen}
+            items={items}
+            year={current.year}
+            month={month}
+            day={dayOpen}
+            canEdit={canEdit}
+            onOpen={openItem}
+            onAdd={(text) => void addItem({ ...blankDraft(month), text, day: dayOpen })}
+            onMore={() => openDayEntry(dayOpen)}
+            onClose={() => setDayOpen(null)}
+          />
+        )}
+      </Modal>
+
+      <Modal open={printOpen} onClose={() => setPrintOpen(false)} label="Print">
+        {printOpen && current && (
+          <PrintDialog
+            pageName={current.name}
+            year={current.year}
+            month={month}
+            onClose={() => setPrintOpen(false)}
+            onPrint={(job) => {
+              setPrintOpen(false)
+              setPrintJob(job)
+            }}
+          />
+        )}
+      </Modal>
+      {printJob && current && <PrintSheets job={printJob} items={items} pageName={current.name} year={current.year} />}
 
       <Modal open={sharing} onClose={() => setSharing(false)} label="Sharing">
         {sharing && current && (

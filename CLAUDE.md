@@ -18,4 +18,5 @@ Shared year planner: pages of twelve month notepads. React 19 + TypeScript + Vit
 - Realtime: `useItems` listens per page; delete events can't be filtered by column, so they're matched by id.
 - Personal data (seed JSON for `import-seed`) lives in `private/`, which is git-ignored. Never commit real entries; tests and examples use made-up data.
 - Quick-add shorthand parsing is in `src/lib/parse.ts`; keep its tests passing when changing it.
+- Month grid layout (week padding, multi-day lanes, "+N more") is in `src/lib/calendar.ts` and is shared by the month view and the printed sheets (`MonthGrid`). Weeks start on Sunday; sheets are US Letter landscape and only render while printing.
 - Styling is plain CSS in `src/styles.css` with light/dark via `light-dark()`. Keep 44px touch targets and 16px inputs (iOS zoom).

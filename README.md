@@ -28,6 +28,14 @@ Dated lines are sorted by day. Undated ones stay in the order you added them.
 
 Press **+** next to the box instead of Enter to open the full form straight away. **Tap any line** to edit it: change the text, move it to another month, set a day, a day range or a time, or its colour (blue, red, green or black). The form also shows who added the line.
 
+## Month view
+
+Switch between **Year** and **Month** above the board. Month shows one month as a calendar grid, Sunday to Saturday. Multi-day plans run across the days as a bar, and a busy day shows its first few lines and **+N more**. Click a day to see everything on it and add to it, or click a line to edit it. Entries without a date sit under the grid. Use **‹ ›** to change month.
+
+## Printing
+
+Press **Print** at the top and choose this month, all twelve months (one sheet each) and/or the whole year on one sheet. Sheets are US Letter, landscape. On paper every line is written out in full; anything that doesn't fit in its square is listed in the notes at the bottom of that month's sheet.
+
 ### Google Calendar
 
 Open any line with a date and press **Add to Google Calendar ↗**. It opens Google Calendar with the event filled in: all-day for a day or range, one hour long if you gave it a time.
@@ -93,7 +101,7 @@ Then put the Vercel address in Supabase's **Site URL** (step 1.3).
 ## Development
 
 ```bash
-npm test                 # shorthand parsing, sorting, calendar links
+npm test                 # shorthand parsing, month layout, calendar links
 ./scripts/test-db.sh     # migrations + access-rule checks on a local Postgres (set PGURL if needed)
 npm run build            # type-check and build
 ```
@@ -102,9 +110,9 @@ npm run build            # type-check and build
 | --- | --- |
 | `supabase/migrations/` | Tables, row level security, sharing and invite functions |
 | `supabase/tests/` | A stand-in for Supabase's auth schema and the access-rule checks, for plain Postgres |
-| `src/lib/` | Types, Supabase client, shorthand parsing |
+| `src/lib/` | Types, Supabase client, shorthand parsing, month grid layout |
 | `src/hooks/data.ts` | Session, live pages and entries |
-| `src/components/` | The board, entry, page and sharing dialogs, sign-in |
+| `src/components/` | Year board, month view, print sheets, entry, day, page and sharing dialogs, sign-in |
 | `scripts/` | JSON import and the database test runner |
 
 Ideas and the roadmap (Google Calendar sync and more) are in [PLAN.md](PLAN.md).
