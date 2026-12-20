@@ -127,6 +127,8 @@ button.mg-more:hover { color: var(--ink); text-decoration: underline; }
 
 /* Printed sheets: only exist while printing */
 .print-root { display: none; }
+/* paper is always light, whatever the screen's theme */
+.print-root { color-scheme: light; --bg: #ffffff; --ink: #15171c; --mut: #646a75; --line: #d5dae2; --soft: #f3f5f9; --blue: #2347b8; --red: #c42b2b; --green: #1d7a4a; }
 @page { size: letter landscape; margin: 0; }
 @media print {
   body { background: #fff; }
