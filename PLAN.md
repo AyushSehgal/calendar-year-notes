@@ -14,7 +14,7 @@ The first version ran as a Claude artifact. Moving it out gives:
 - `pages`: one year of notes (name, year, owner).
 - `page_members`: who can open a page and their role (`owner`, `editor`, `viewer`). A private page is one whose only member is its owner.
 - `page_invites`: emails invited before they have an account; claimed on first sign-in.
-- `items`: entries on a page: month, optional day / end day / time, text, optional value (`10M`) and confidence (0–10), colour.
+- `items`: entries on a page: month, optional day / end day / time, text, colour.
 - `profiles`: name and email per account, visible only to people who share a page.
 
 Every rule is enforced by row level security in Postgres (`supabase/migrations`), tested by `supabase/tests/rls_test.sql`.
@@ -25,7 +25,6 @@ Every rule is enforced by row level security in Postgres (`supabase/migrations`)
 - [x] Schema, access rules, sharing by email with roles, invites for new people
 - [x] Sign in with Google or an email link
 - [x] Year board with twelve month notepads, quick-add shorthand, edit dialog
-- [x] Tracked value totals per month and per year, weighted by confidence
 - [x] Live updates across devices
 - [x] "Add to Google Calendar" links for dated entries
 - [x] Import of existing pages from JSON (`npm run import-seed`)

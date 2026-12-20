@@ -6,7 +6,7 @@ import { PageDialog } from './components/PageDialog'
 import { ShareDialog } from './components/ShareDialog'
 import { SignIn } from './components/SignIn'
 import { fetchProfiles, useItems, usePages, useSession } from './hooks/data'
-import { formatValue, quickParse, totals } from './lib/parse'
+import { quickParse } from './lib/parse'
 import { configured, supabase } from './lib/supabase'
 import type { Item, ItemDraft, Page } from './lib/types'
 
@@ -26,7 +26,7 @@ const PEOPLE = (
 type ItemEdit = { item: Item | null; initial: ItemDraft } | null
 type PageEdit = { page: Page | null } | null
 
-const blankDraft = (month: number): ItemDraft => ({ month, text: '', day: null, end_day: null, time: null, value: null, score: null, color: 'blue' })
+const blankDraft = (month: number): ItemDraft => ({ month, text: '', day: null, end_day: null, time: null, color: 'blue' })
 
 export default function App() {
   const { session, ready } = useSession()
@@ -61,7 +61,7 @@ function Planner({ userId, email }: { userId: string; email: string }) {
   const canEdit = myRole === 'owner' || myRole === 'editor'
   const isOwner = current?.owner_id === userId
   const isPrivate = current ? current.page_members.length <= 1 : false
-  const t = totals(items)
+  const dated = items.filter((i) => i.day).length
 
   const fail = (e: { message: string } | null) => {
     if (e) setMsg('That didn’t save: ' + e.message)
@@ -166,13 +166,7 @@ function Planner({ userId, email }: { userId: string; email: string }) {
         {current && (
           <div className="stats">
             <div className="stat"><b>{items.length}</b><span>entries</span></div>
-            <div className="stat"><b>{t.dated}</b><span>dated</span></div>
-            {t.tracked > 0 && (
-              <>
-                <div className="stat r"><b>{formatValue(t.value)}</b><span>tracked value</span></div>
-                <div className="stat r"><b>{formatValue(t.weighted)}</b><span>weighted by confidence</span></div>
-              </>
-            )}
+            <div className="stat"><b>{dated}</b><span>dated</span></div>
           </div>
         )}
       </section>
@@ -191,7 +185,7 @@ function Planner({ userId, email }: { userId: string; email: string }) {
           <Board items={items} year={current.year} loading={loading} canEdit={canEdit} onQuickAdd={quickAdd} onOpen={openItem} onMore={openMore} />
           {canEdit && (
             <p className="hint">
-              Quick add reads shorthand: <b>15th: Dentist</b> sets the day, <b>22-25: Conference</b> a range, <b>Deal (10M) 8/10</b> a value and confidence. Tap a line to edit it, add a time or send it to Google Calendar.
+              Quick add reads shorthand: <b>15th: Dentist</b> sets the day, <b>22-25: Conference</b> a range. Tap a line to edit it, add a time or send it to Google Calendar.
             </p>
           )}
         </main>

@@ -40,7 +40,6 @@ header { background: var(--band); color: #fff; padding-top: env(safe-area-inset-
 .stats { display: flex; gap: 24px; flex-wrap: wrap; margin-left: auto; }
 .stat b { display: block; font-size: 26px; line-height: 1.1; }
 .stat span { font-size: 13px; color: var(--mut); }
-.stat.r b { color: var(--red); }
 .note { font-size: 14px; color: var(--mut); padding: 10px 14px; background: var(--soft); border-radius: 10px; margin: 0 0 14px; }
 
 /* The board */
@@ -49,15 +48,10 @@ header { background: var(--band); color: #fff; padding-top: env(safe-area-inset-
 .mo.now { background: var(--soft); }
 .mh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .mh h2 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 400; color: var(--blue); }
-.mt { font-size: 13px; color: var(--red); font-weight: 600; }
 .mo ul { list-style: none; margin: 8px 0 10px; padding: 0; flex: 1; }
 .it { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 4px; border-radius: 8px; font-size: 16px; line-height: 1.35; }
 .it:hover { background: var(--soft); }
-.it .d, .it .v { font-weight: 700; }
-.it .v { white-space: nowrap; }
-.sc { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; margin-left: 4px; white-space: nowrap; }
-.sc i { display: inline-block; width: 34px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
-.sc i::after { content: ''; display: block; height: 100%; width: var(--w); background: currentColor; }
+.it .d { font-weight: 700; }
 .c-blue { color: var(--blue); } .c-red { color: var(--red); } .c-green { color: var(--green); } .c-ink { color: var(--ink); }
 .qa { display: flex; gap: 6px; }
 .qa input { flex: 1; min-height: 44px; border: 1.5px dashed var(--line); border-radius: 10px; background: transparent; padding: 0 10px; font-size: 16px; }

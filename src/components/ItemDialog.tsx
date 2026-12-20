@@ -23,8 +23,6 @@ export function ItemDialog({ item, initial, year, pageName, canEdit, addedBy, on
     day: initial.day?.toString() ?? '',
     end_day: initial.end_day?.toString() ?? '',
     time: initial.time?.slice(0, 5) ?? '',
-    value: initial.value ?? '',
-    score: initial.score?.toString() ?? '',
     color: initial.color,
   })
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value })
@@ -41,8 +39,6 @@ export function ItemDialog({ item, initial, year, pageName, canEdit, addedBy, on
       day,
       end_day,
       time: f.time || null,
-      value: f.value.trim().toUpperCase() || null,
-      score: num(f.score),
       color: f.color as Color,
     })
   }
@@ -77,16 +73,6 @@ export function ItemDialog({ item, initial, year, pageName, canEdit, addedBy, on
           <label>
             Time
             <input type="time" value={f.time} onChange={set('time')} />
-          </label>
-        </div>
-        <div className="row">
-          <label>
-            Value
-            <input value={f.value} onChange={set('value')} placeholder="10M" maxLength={20} autoComplete="off" />
-          </label>
-          <label>
-            Confidence /10
-            <input type="number" min={0} max={10} inputMode="numeric" value={f.score} onChange={set('score')} />
           </label>
         </div>
         <div className="sw" role="radiogroup" aria-label="Colour">

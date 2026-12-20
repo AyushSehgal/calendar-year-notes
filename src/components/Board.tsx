@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { formatValue, ordinal, parseValue, sortItems } from '../lib/parse'
+import { ordinal, sortItems } from '../lib/parse'
 import { COLORS, MONTHS, SHORT_MONTHS, type Item } from '../lib/types'
 
 interface Props {
@@ -33,7 +33,6 @@ export function Board(props: Props) {
 
 function MonthCard({ month, name, short, now, items, loading, canEdit, onQuickAdd, onOpen, onMore }: Props & { month: number; name: string; short: string; now: boolean }) {
   const [text, setText] = useState('')
-  const total = items.reduce((a, i) => a + (parseValue(i.value) ?? 0), 0)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -47,7 +46,6 @@ function MonthCard({ month, name, short, now, items, loading, canEdit, onQuickAd
     <section className={'mo' + (now ? ' now' : '')} aria-label={name}>
       <div className="mh">
         <h2 className="hand">{short}</h2>
-        {total > 0 && <span className="mt">{formatValue(total)}</span>}
       </div>
       <ul>
         {loading ? <li className="empty">Loading…</li> : sortItems(items).map((i) => (
@@ -86,13 +84,6 @@ function ItemLine({ item: i, onOpen }: { item: Item; onOpen: (i: Item) => void }
         </span>
       )}
       {i.text}
-      {i.value && <span className="v"> ({i.value})</span>}
-      {i.score != null && (
-        <span className="sc">
-          {i.score}/10
-          <i style={{ ['--w' as string]: `${Math.max(0, Math.min(10, i.score)) * 10}%` }} />
-        </span>
-      )}
     </button>
   )
 }

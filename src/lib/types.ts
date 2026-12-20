@@ -23,8 +23,6 @@ export interface Item {
   end_day: number | null
   time: string | null
   text: string
-  value: string | null
-  score: number | null
   color: Color
   created_by: string | null
   created_at: string

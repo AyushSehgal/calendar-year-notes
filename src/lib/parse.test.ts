@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatValue, googleCalendarLink, ordinal, parseValue, quickParse, totals } from './parse'
+import { googleCalendarLink, ordinal, quickParse, sortItems } from './parse'
 import type { Item } from './types'
 
 describe('quickParse', () => {
@@ -9,33 +9,33 @@ describe('quickParse', () => {
   it('reads a range', () => {
     expect(quickParse('22-25: Conference')).toMatchObject({ day: 22, end_day: 25, text: 'Conference' })
   })
-  it('reads value and confidence', () => {
-    expect(quickParse('Project Alpha (10M) 8/10')).toMatchObject({ text: 'Project Alpha', value: '10M', score: 8, color: 'red' })
+  it('keeps everything after the date as plain text', () => {
+    expect(quickParse('Project Alpha (10M) 8/10')).toEqual({ text: 'Project Alpha (10M) 8/10', day: null, end_day: null, color: 'blue' })
+    expect(quickParse('3rd: Budget (2.5k) 5/10')).toEqual({ text: 'Budget (2.5k) 5/10', day: 3, end_day: null, color: 'blue' })
   })
   it('leaves plain notes alone', () => {
-    expect(quickParse('Pack boxes 3B')).toMatchObject({ text: 'Pack boxes 3B', day: null, value: null, score: null })
+    expect(quickParse('Pack boxes 3B')).toMatchObject({ text: 'Pack boxes 3B', day: null })
   })
   it('ignores impossible days', () => {
     expect(quickParse('45: something').day).toBeNull()
   })
 })
 
-describe('values', () => {
-  it('parses and formats', () => {
-    expect(parseValue('10M')).toBe(10_000_000)
-    expect(parseValue('2.5k')).toBe(2500)
-    expect(parseValue('abc')).toBeNull()
-    expect(formatValue(114_000_000)).toBe('114M')
+describe('helpers', () => {
+  it('writes ordinals', () => {
+    expect(ordinal(1)).toBe('1st')
     expect(ordinal(11)).toBe('11th')
     expect(ordinal(22)).toBe('22nd')
   })
-  it('weights totals by confidence', () => {
-    const base = { day: null, end_day: null, time: null, color: 'red', created_by: null, created_at: '', page_id: 'p', month: 0 } as const
+  it('sorts dated entries by day, then undated ones in the order added', () => {
+    const base = { end_day: null, time: null, color: 'blue', created_by: null, page_id: 'p', month: 0 } as const
     const items: Item[] = [
-      { ...base, id: '1', text: 'A', value: '10M', score: 8 },
-      { ...base, id: '2', text: 'B', value: '30M', score: 5 },
+      { ...base, id: 'a', day: null, text: 'later note', created_at: '2027-01-02' },
+      { ...base, id: 'b', day: 20, text: 'twentieth', created_at: '2027-01-03' },
+      { ...base, id: 'c', day: null, text: 'first note', created_at: '2027-01-01' },
+      { ...base, id: 'd', day: 5, text: 'fifth', created_at: '2027-01-04' },
     ]
-    expect(totals(items)).toMatchObject({ value: 40e6, weighted: 23e6, tracked: 2 })
+    expect(sortItems(items).map((i) => i.id)).toEqual(['d', 'b', 'c', 'a'])
   })
 })
 

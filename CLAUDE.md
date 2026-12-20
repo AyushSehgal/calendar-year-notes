@@ -14,7 +14,7 @@ Shared year planner: pages of twelve month notepads. React 19 + TypeScript + Vit
 - The browser only ever has the anon key. The service role key is for `scripts/` only.
 - Membership drives everything: `page_members` decides who sees a page; the helpers `is_page_member`, `can_edit_page`, `is_page_owner` are `security definer` to avoid policy recursion.
 - Sharing goes through the `share_page` RPC, not direct inserts, so invites for new emails work.
-- Items: `month` is 0–11; `day`/`end_day` optional; `end_day` must be after `day`. Undated items keep insertion order (`created_at`).
+- Items: `month` is 0–11; `day`/`end_day` optional; `end_day` must be after `day`. Undated items keep insertion order (`created_at`). An entry is just a note: there are no value or confidence fields (removed in `20261220000000_entries_are_just_notes.sql`), so don't parse money or scores out of the text.
 - Realtime: `useItems` listens per page; delete events can't be filtered by column, so they're matched by id.
 - Personal data (seed JSON for `import-seed`) lives in `private/`, which is git-ignored. Never commit real entries; tests and examples use made-up data.
 - Quick-add shorthand parsing is in `src/lib/parse.ts`; keep its tests passing when changing it.

@@ -16,28 +16,17 @@ Your pages sit in tabs along the top. A 🔒 on a tab means only you can see tha
 
 ## Writing in a month
 
-Each month is a notepad. Type a line and press Enter. A bit of shorthand fills in the details for you:
+Each month is a notepad. Type a line and press Enter. Start it with a date and the date is filled in for you:
 
 | You type | You get |
 | --- | --- |
 | `15th: Dentist` | *Dentist* on the 15th (`15: Dentist` and `15. Dentist` work too) |
 | `22-25: Conference` | *Conference* from the 22nd to the 25th |
-| `Deal (10M)` | *Deal* with a tracked value of 10M, drawn in red |
-| `Deal (10M) 8/10` | the same, with a confidence of 8 out of 10 |
 | `Renew passport` | a plain note, no date |
 
 Dated lines are sorted by day. Undated ones stay in the order you added them.
 
-Press **+** next to the box instead of Enter to open the full form straight away. **Tap any line** to edit it: change the text, move it to another month, set a day, a day range or a time, a value and confidence, or its colour (blue, red, green or black). The form also shows who added the line.
-
-### Tracked values
-
-Anything with a value in brackets (`(10M)`, `(2.5k)`, `(300)`) is counted:
-
-- each month shows its own total in the corner;
-- the top of the page shows the year's total and the total **weighted by confidence**, so `Deal (10M) 8/10` counts as 8M. Lines with a value but no confidence count in full.
-
-Use it for budgets, deals, savings goals: anything where you want a running sum alongside the plan.
+Press **+** next to the box instead of Enter to open the full form straight away. **Tap any line** to edit it: change the text, move it to another month, set a day, a day range or a time, or its colour (blue, red, green or black). The form also shows who added the line.
 
 ### Google Calendar
 
@@ -104,7 +93,7 @@ Then put the Vercel address in Supabase's **Site URL** (step 1.3).
 ## Development
 
 ```bash
-npm test                 # shorthand parsing, totals, calendar links
+npm test                 # shorthand parsing, sorting, calendar links
 ./scripts/test-db.sh     # migrations + access-rule checks on a local Postgres (set PGURL if needed)
 npm run build            # type-check and build
 ```
@@ -113,7 +102,7 @@ npm run build            # type-check and build
 | --- | --- |
 | `supabase/migrations/` | Tables, row level security, sharing and invite functions |
 | `supabase/tests/` | A stand-in for Supabase's auth schema and the access-rule checks, for plain Postgres |
-| `src/lib/` | Types, Supabase client, shorthand parsing and totals |
+| `src/lib/` | Types, Supabase client, shorthand parsing |
 | `src/hooks/data.ts` | Session, live pages and entries |
 | `src/components/` | The board, entry, page and sharing dialogs, sign-in |
 | `scripts/` | JSON import and the database test runner |

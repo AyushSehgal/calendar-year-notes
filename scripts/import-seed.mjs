@@ -43,7 +43,13 @@ for (const page of pages) {
   const { data: created, error } = await db.from('pages').insert({ name: page.name, year: page.year, owner_id: owner.id }).select('id').single()
   if (error) exit(error.message)
   const rows = page.items.map((i, n) => ({
-    ...i,
+    month: i.month,
+    day: i.day ?? null,
+    end_day: i.end_day ?? null,
+    time: i.time ?? null,
+    // older files kept a value and confidence apart; they're plain text now
+    text: [i.text, i.value && `(${i.value})`, i.score != null && `${i.score}/10`].filter(Boolean).join(' '),
+    color: i.color ?? 'blue',
     page_id: created.id,
     created_by: owner.id,
     // keep the file's order for undated entries
