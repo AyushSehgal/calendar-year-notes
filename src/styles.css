@@ -53,6 +53,11 @@ header { background: var(--bg); color: var(--ink); border-bottom: 1px solid var(
 .mo.now .mh h2 { color: var(--red); }
 .mo.now .mh { border-bottom-color: var(--red); }
 .mo ul { list-style: none; margin: 8px 0 10px; padding: 0; flex: 1; }
+/* long months scroll inside their box; a fade at an edge means there is more that way */
+.mo ul { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.mo ul.fb { mask-image: linear-gradient(#000 calc(100% - 32px), transparent); }
+.mo ul.ft { mask-image: linear-gradient(transparent, #000 32px); }
+.mo ul.ft.fb { mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent); }
 .it { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 5px 4px 5px 18px; text-indent: -12px; border-radius: 8px; font-size: 15px; line-height: 1.4; }
 .it::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 2px; }
 .it:hover { background: var(--soft); }

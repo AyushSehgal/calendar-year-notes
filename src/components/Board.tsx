@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ordinal, sortItems } from '../lib/parse'
 import { COLORS, MONTHS, type Item } from '../lib/types'
 
@@ -32,6 +32,21 @@ export function Board(props: Props) {
 
 function MonthCard({ month, name, now, items, loading, canEdit, onQuickAdd, onOpen, onMore }: Props & { month: number; name: string; now: boolean }) {
   const [text, setText] = useState('')
+  const list = useRef<HTMLUListElement>(null)
+  const [fade, setFade] = useState('')
+  // fade the edge(s) of a long list that has more to scroll to
+  const measure = () => {
+    const u = list.current
+    if (!u) return
+    const top = u.scrollTop > 2, bottom = u.scrollTop + u.clientHeight < u.scrollHeight - 2
+    setFade((top ? 'ft ' : '') + (bottom ? 'fb' : ''))
+  }
+  useEffect(() => {
+    measure()
+    const ro = new ResizeObserver(measure)
+    if (list.current) ro.observe(list.current)
+    return () => ro.disconnect()
+  }, [items, loading])
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -46,7 +61,7 @@ function MonthCard({ month, name, now, items, loading, canEdit, onQuickAdd, onOp
       <div className="mh">
         <h2 className="display">{name}</h2>
       </div>
-      <ul>
+      <ul ref={list} className={fade || undefined} onScroll={measure}>
         {loading ? <li className="empty">Loading…</li> : sortItems(items).map((i) => (
           <li key={i.id}>
             <ItemLine item={i} onOpen={onOpen} />
