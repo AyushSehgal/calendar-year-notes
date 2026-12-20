@@ -18,7 +18,7 @@ export function SignIn() {
 
   return (
     <main className="signin">
-      <h1 className="hand">Year pages</h1>
+      <h1 className="display">Year pages</h1>
       <p>A whole year on one screen. A notepad for every month, shared with the people who need it.</p>
       <button className="btn pri big" onClick={google}>Continue with Google</button>
       <form onSubmit={magic}>

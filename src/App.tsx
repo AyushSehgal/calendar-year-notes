@@ -196,7 +196,17 @@ function Planner({ userId, email }: { userId: string; email: string }) {
 
       <section className="wrap head">
         <div>
-          <h1 className="hand">{current ? `${current.name} ${current.year}` : pagesLoading ? 'Loading…' : 'No pages yet'}</h1>
+          <h1 className="display">
+            {current ? (
+              <>
+                {current.name} <span>{current.year}</span>
+              </>
+            ) : pagesLoading ? (
+              'Loading…'
+            ) : (
+              'No pages yet'
+            )}
+          </h1>
           {current && (
             <div className="pill">
               {isPrivate ? <>{LOCK}Private, only you can see this page</> : <>{PEOPLE}Shared with {current.page_members.length - 1} {current.page_members.length === 2 ? 'person' : 'people'}{myRole === 'viewer' ? ' · you can view' : ''}</>}
@@ -326,7 +336,7 @@ function Planner({ userId, email }: { userId: string; email: string }) {
 function Setup() {
   return (
     <main className="signin">
-      <h1 className="hand">Year pages</h1>
+      <h1 className="display">Year pages</h1>
       <p>
         Almost there. Copy <code>.env.example</code> to <code>.env.local</code> and fill in <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> from your Supabase project, then restart <code>npm run dev</code>. See the README for the full setup.
       </p>

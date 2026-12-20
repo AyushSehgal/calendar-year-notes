@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { ordinal, sortItems } from '../lib/parse'
-import { COLORS, MONTHS, SHORT_MONTHS, type Item } from '../lib/types'
+import { COLORS, MONTHS, type Item } from '../lib/types'
 
 interface Props {
   items: Item[]
@@ -22,7 +22,6 @@ export function Board(props: Props) {
           key={m}
           month={m}
           name={name}
-          short={SHORT_MONTHS[m]}
           now={props.year === today.getFullYear() && m === today.getMonth()}
           items={props.items.filter((i) => i.month === m)}
         />
@@ -31,7 +30,7 @@ export function Board(props: Props) {
   )
 }
 
-function MonthCard({ month, name, short, now, items, loading, canEdit, onQuickAdd, onOpen, onMore }: Props & { month: number; name: string; short: string; now: boolean }) {
+function MonthCard({ month, name, now, items, loading, canEdit, onQuickAdd, onOpen, onMore }: Props & { month: number; name: string; now: boolean }) {
   const [text, setText] = useState('')
 
   const submit = (e: FormEvent) => {
@@ -45,7 +44,7 @@ function MonthCard({ month, name, short, now, items, loading, canEdit, onQuickAd
   return (
     <section className={'mo' + (now ? ' now' : '')} aria-label={name}>
       <div className="mh">
-        <h2 className="hand">{short}</h2>
+        <h2 className="display">{name}</h2>
       </div>
       <ul>
         {loading ? <li className="empty">Loading…</li> : sortItems(items).map((i) => (
